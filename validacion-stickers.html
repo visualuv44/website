@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VISUALUV — Validación stickers</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: una guía de campo para hacer en 4 días, cálida y directa
+   IDEA una plancha de stickers troquelados: cada paso es un sticker que se despega (se tilda)
+   PICTURE un termo con stickers de la comarca pegados (cerro, lago, río, bosque) y otros sueltos
+   COLOUR blanco, tinta casi negra, naranja VISUALUV de acento, verde lago de apoyo
+   TYPE Syne 800 para títulos + Inter para texto
+   LAYOUT título arriba, banda del termo a todo ancho, después los pasos en una columna con el contador de locales */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14120f);--ink:light-dark(#1b1a17,#f3efe8);--mut:light-dark(#5f5a52,#b4ab9e);--line:light-dark(#e6e1d8,#33302a);--panel:light-dark(#faf7f2,#1d1a16);--or:#ff5a1f;--lake:light-dark(#1f6f78,#5fb4bd);--sky:light-dark(#e8f3f2,#1b2a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:860px;margin-inline:auto}
+h1{font:800 clamp(32px,5.4vw,50px)/1.05 Syne,Inter,sans-serif;letter-spacing:-.02em;margin:0 0 14px;text-wrap:balance}
+h2{font:800 clamp(22px,3vw,28px)/1.1 Syne,Inter,sans-serif;letter-spacing:-.01em;margin:0 0 6px}
+h3{font:600 17px/1.3 Inter,sans-serif;margin:18px 0 6px}
+p{margin:0 0 10px;max-width:68ch}
+.lead{font-size:17px;color:var(--mut);max-width:62ch}
+.lead b{color:var(--ink)}
+.hero{background:var(--sky);padding:0;border-block:1px solid var(--line)}
+.hero svg{display:block;width:100%;height:clamp(200px,28vw,300px)}
+.days{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.day{border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.day.go{background:var(--or);border-color:var(--or);color:#fff}
+.step{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;padding-block:26px;border-top:1px solid var(--line)}
+.tick{width:48px;height:48px;border-radius:14px;border:2.5px dashed var(--mut);background:transparent;cursor:pointer;display:grid;place-items:center;transition:transform .2s}
+.tick:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.tick svg{width:24px;height:24px;opacity:0}
+.step.done .tick{background:var(--or);border:2.5px solid #fff;box-shadow:0 0 0 2px var(--or);transform:rotate(-6deg)}
+.step.done .tick svg{opacity:1}
+.step.done h2{text-decoration:line-through;text-decoration-color:var(--or);text-decoration-thickness:3px}
+.when{font-size:14px;font-weight:600;color:var(--or);margin-bottom:4px}
+ul,ol{margin:6px 0 10px;padding-left:22px}
+li{margin:4px 0}
+.msg{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:10px 0;white-space:pre-wrap;font-size:15px}
+.copy{font:600 14px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.copy:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.locales{display:grid;gap:10px;margin:12px 0}
+.loc{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.loc input,.loc select{font:16px Inter,sans-serif;width:100%;min-height:44px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.loc .nota{grid-column:1/-1}
+.loc.si{border-color:var(--lake);box-shadow:inset 4px 0 0 var(--lake)}
+.meter{display:flex;gap:6px;margin:14px 0 8px}
+.meter span{flex:1;height:14px;border-radius:4px;background:var(--line)}
+.meter span.on{background:var(--lake)}
+.meter span.goal{outline:2px dashed var(--or);outline-offset:2px}
+.verdict{font:800 22px/1.2 Syne,Inter,sans-serif;margin:6px 0}
+.small{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600}
+td.n{white-space:nowrap;text-align:right}
+.scroll{overflow-x:auto}
+footer{color:var(--mut);font-size:14px}
+@media(max-width:600px){.loc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.loc .nombre{grid-column:1/-1}.step{grid-template-columns:44px minmax(0,1fr);gap:12px}.tick{width:42px;height:42px}table{font-size:13px}th,td{padding:6px 4px}}
+@media(prefers-reduced-motion:reduce){.tick{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band"><div class="wrap">
+<h1>Stickers de la comarca: la validación en 4 días</h1>
+<p class="lead">Antes de gastar en imprimir, averiguás una sola cosa: <b>si los locales donde pasan turistas aceptan exhibir tus stickers</b>. Si 4 de 8 dicen que sí, imprimís. Si no, lo guardás para el invierno y no perdiste nada.</p>
+<div class="days"><span class="day">Jue 4/12 · fotos y presupuestos</span><span class="day">Vie 5 y sáb 6 · recorrida</span><span class="day go">Dom 7 · decidís</span></div>
+</div></header>
+
+<section class="hero" aria-label="Termo con stickers de la comarca">
+<svg viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Un termo con stickers de cerro, lago, río y bosque pegados, y otros stickers sueltos alrededor">
+<defs>
+<clipPath id="r1"><rect x="-46" y="-46" width="92" height="92" rx="16"/></clipPath>
+<clipPath id="c1"><circle r="46"/></clipPath>
+<g id="cerro"><rect x="-60" y="-60" width="120" height="120" fill="#bfe3ea"/><path d="M-60 30 L-20 -20 L0 0 L20 -28 L60 30Z" fill="#3d5a4a"/><path d="M20 -28 L30 -15 L22 -12 L14 -18Z" fill="#fff"/><rect x="-60" y="30" width="120" height="40" fill="#4f7a3c"/><circle cx="-26" cy="-30" r="9" fill="#ffb14a"/></g>
+<g id="lago"><rect x="-60" y="-60" width="120" height="120" fill="#ffd9a8"/><path d="M-60 0 Q-30 -30 0 -6 Q30 -34 60 -4 L60 60 L-60 60Z" fill="#2f5d4e"/><rect x="-60" y="8" width="120" height="60" fill="#1f6f78"/><path d="M-40 22 h26 M6 32 h30 M-20 44 h18" stroke="#9fd6dc" stroke-width="3" stroke-linecap="round"/></g>
+<g id="rio"><rect x="-60" y="-60" width="120" height="120" fill="#d9efe2"/><path d="M-10 -60 Q20 -20 -6 10 Q-30 40 10 60 L40 60 Q0 40 22 10 Q44 -20 14 -60Z" fill="#2c9bb0"/><circle cx="-34" cy="-10" r="14" fill="#4f7a3c"/><circle cx="36" cy="30" r="12" fill="#4f7a3c"/></g>
+<g id="bosque"><rect x="-60" y="-60" width="120" height="120" fill="#fbe7c6"/><path d="M-34 40 L-20 -24 L-6 40Z M-8 40 L8 -38 L24 40Z M18 40 L32 -14 L46 40Z" fill="#2f5d4e"/><rect x="-60" y="40" width="120" height="30" fill="#7a5a3a"/></g>
+<g id="stk-r"><rect x="-52" y="-52" width="104" height="104" rx="20" fill="#fff"/><rect x="-52" y="-52" width="104" height="104" rx="20" fill="none" stroke="#000" stroke-opacity=".12"/></g>
+<g id="stk-c"><circle r="52" fill="#fff"/><circle r="52" fill="none" stroke="#000" stroke-opacity=".12"/></g>
+</defs>
+<rect width="1200" height="300" fill="var(--sky)"/>
+<ellipse cx="600" cy="292" rx="150" ry="10" fill="#000" opacity=".12"/>
+<!-- termo -->
+<rect x="530" y="18" width="140" height="44" rx="14" fill="#2b2a28"/>
+<rect x="520" y="56" width="160" height="236" rx="34" fill="#6b8f80"/>
+<rect x="520" y="56" width="44" height="236" rx="22" fill="#fff" opacity=".18"/>
+<rect x="650" y="70" width="18" height="210" rx="9" fill="#000" opacity=".12"/>
+<g transform="translate(582 128) rotate(-8) scale(.58)"><use href="#stk-c"/><g clip-path="url(#c1)"><use href="#cerro"/></g></g>
+<g transform="translate(632 196) rotate(7) scale(.52)"><use href="#stk-r"/><g clip-path="url(#r1)"><use href="#lago"/></g></g>
+<g transform="translate(574 244) rotate(-4) scale(.42)"><use href="#stk-r"/><g clip-path="url(#r1)"><use href="#bosque"/></g></g>
+<!-- stickers sueltos -->
+<g transform="translate(300 150) rotate(-12)"><use href="#stk-r"/><g clip-path="url(#r1)"><use href="#rio"/></g></g>
+<g transform="translate(140 110) rotate(8) scale(.8)"><use href="#stk-c"/><g clip-path="url(#c1)"><use href="#lago"/></g></g>
+<g transform="translate(420 240) rotate(5) scale(.7)"><use href="#stk-r"/><g clip-path="url(#r1)"><use href="#cerro"/></g></g>
+<g transform="translate(880 130) rotate(10)"><use href="#stk-c"/><g clip-path="url(#c1)"><use href="#bosque"/></g></g>
+<g transform="translate(1040 220) rotate(-9) scale(.8)"><use href="#stk-r"/><g clip-path="url(#r1)"><use href="#cerro"/></g></g>
+<g transform="translate(780 250) rotate(-6) scale(.6)"><use href="#stk-r"/><g clip-path="url(#r1)"><use href="#rio"/></g></g>
+<g transform="translate(1120 80) rotate(14) scale(.6)"><use href="#stk-c"/><g clip-path="url(#c1)"><use href="#lago"/></g></g>
+</svg>
+</section>
+
+<main class="band"><div class="wrap">
+
+<article class="step" id="s1">
+<button class="tick" aria-label="Marcar paso 1 como hecho"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+<div>
+<div class="when">Jueves 4/12 · 1 a 2 horas</div>
+<h2>1. Elegí 8 fotos</h2>
+<p>A 7 × 7 cm una foto se ve chiquita, así que ganan las que tienen <b>una forma clara y mucho contraste</b>, no las panorámicas con mil detalles.</p>
+<ul>
+<li><b>4 lugares reconocibles:</b> lo que el turista quiere llevarse. Por ejemplo el Piltriquitrón, el Lago Puelo, el río Azul y la plaza o la feria.</li>
+<li><b>2 de "clima":</b> bosque, mate y montaña, nieve en el cerro.</li>
+<li><b>2 apuestas tuyas:</b> las más lindas aunque no sean famosas. El test te dice si el turista las elige.</li>
+</ul>
+<p>Sumá tu firma VISUALUV chiquita en una esquina y, si queda bien, el nombre del lugar. Probá cada foto achicada a 7 cm en la pantalla: si a esa medida no se entiende, va afuera.</p>
+</div>
+</article>
+
+<article class="step" id="s2">
+<button class="tick" aria-label="Marcar paso 2 como hecho"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+<div>
+<div class="when">Jueves 4/12 · 15 minutos</div>
+<h2>2. Pedí dos presupuestos</h2>
+<p>Uno a una imprenta de El Bolsón, que entrega más rápido, y otro online como referencia. Sofite cobra $16.638 por 100 stickers de 7 × 7 (consultado el 03/12). Lo que no puede faltar es <b>vinilo laminado</b>: los termos se lavan, y si el sticker se despega, quien paga es tu marca.</p>
+<div class="msg" id="m-imprenta">Hola! Quiero presupuesto de stickers:
+• 8 diseños distintos, 50 unidades de cada uno (400 en total)
+• 7 × 7 cm, troquelado individual
+• Vinilo laminado, que aguante el lavado (son para termos y botellas)
+¿Cuánto sale, en cuánto tiempo lo entregan y me pueden hacer una muestra antes? Gracias!</div>
+<button class="copy" data-copy="m-imprenta">Copiar mensaje</button>
+</div>
+</article>
+
+<article class="step" id="s3">
+<button class="tick" aria-label="Marcar paso 3 como hecho"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+<div>
+<div class="when">Jueves 4/12 · 30 minutos</div>
+<h2>3. Armá las muestras</h2>
+<p>No hace falta que estén perfectas: el local tiene que ver el producto en la mano, no en una pantalla.</p>
+<ul>
+<li>Imprimí 2 o 3 diseños en papel autoadhesivo y recortalos. Si no tenés, tené las 8 fotos en el celular en una carpeta.</li>
+<li>Pegá uno en un termo o una botella: así se entiende al toque para qué es.</li>
+<li>Llevá el precio pensado: <b>$2.500 cada uno, 3 por $6.000</b>. Es una estimación, ajustala según lo que veas en la recorrida.</li>
+</ul>
+</div>
+</article>
+
+<article class="step" id="s4">
+<button class="tick" aria-label="Marcar paso 4 como hecho"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+<div>
+<div class="when">Viernes 5 y sábado 6/12 · 3 horas cada día</div>
+<h2>4. Recorré 8 locales</h2>
+<p>Elegí lugares por donde <b>ya pasa el turista con la billetera en la mano</b>: hostels, cervecerías y cafés del centro, heladerías de la plaza, casas de regionales, kioscos cerca del Lago Puelo y la oficina de turismo. Andá en horario tranquilo y hablá con quien decide, no con el empleado.</p>
+<h3>Qué decir (30 segundos)</h3>
+<div class="msg" id="m-guion">Hola, soy Lucía, fotógrafa de acá (VISUALUV). Hice stickers con mis fotos de la comarca, para termos y botellas, a $2.500. ¿Te interesaría tenerlos en el mostrador en consignación? Yo te dejo el exhibidor y los repongo; vos te quedás con un porcentaje de lo que se vende.</div>
+<button class="copy" data-copy="m-guion">Copiar guion</button>
+<h3>Qué preguntar y anotar abajo</h3>
+<ul>
+<li>¿Los exhibirías? ¿En consignación o los comprás?</li>
+<li>¿Qué porcentaje te quedás? Lo habitual ronda el 30-35%.</li>
+<li>¿Cuántos imanes o postales vendés por semana en enero? <b>Este es el dato más importante</b>: te dice cuánto puede rotar el sticker.</li>
+<li>¿Dónde lo pondrías? Si no es en el mostrador, cerca de la caja, vende mucho menos.</li>
+</ul>
+<p class="small">De paso, mirá si ya venden calcos o stickers, de qué tipo y a cuánto.</p>
+</div>
+</article>
+
+<article class="step" id="s5">
+<button class="tick" aria-label="Marcar paso 5 como hecho"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+<div>
+<div class="when">Domingo 7/12 · 15 minutos</div>
+<h2>5. Contá los sí y decidí</h2>
+<p>Anotá cada local a medida que lo visitás. Queda guardado en este celular.</p>
+<div class="locales" id="locales"></div>
+<div class="meter" id="meter" aria-hidden="true"></div>
+<p class="verdict" id="verdict"></p>
+<p class="small" id="verdict-sub"></p>
+<button class="copy" id="reset" type="button">Borrar lo anotado</button>
+</div>
+</article>
+
+<article class="step" id="s6">
+<button class="tick" aria-label="Marcar paso 6 como hecho"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+<div>
+<div class="when">Si te dio el sí · del 8 al 15/12</div>
+<h2>6. Imprimí y dejalos en los locales</h2>
+<ol>
+<li>Confirmá el pedido: 8 diseños × 50. Si te dijeron que sí 3 locales, hacé solo los 4 diseños más fuertes.</li>
+<li>Armá bolsitas con una tarjeta: tu firma, el Instagram y el nombre del lugar de la foto.</li>
+<li>Para cada local, un exhibidor chico de cartón para el mostrador.</li>
+<li>Dejá a cada local un <b>remito de consignación</b> firmado (abajo) y quedate una foto.</li>
+<li>Subí un post o una historia con los stickers y la lista de dónde comprarlos.</li>
+</ol>
+<div class="msg" id="m-remito">REMITO DE CONSIGNACIÓN — VISUALUV
+Local: ____________________   Fecha: ___/___/____
+Diseño / cantidad entregada: ______________________________
+Precio de venta al público: $2.500 c/u · 3 por $6.000
+Porcentaje del local: ____%
+Se rinde cuentas y se repone cada: ________ días
+Firma del local: ______________   Firma Lucía: ______________</div>
+<button class="copy" data-copy="m-remito">Copiar remito</button>
+</div>
+</article>
+
+<article class="step" id="s7">
+<button class="tick" aria-label="Marcar paso 7 como hecho"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></button>
+<div>
+<div class="when">Del 15/12 al 31/01 · 1 hora por semana</div>
+<h2>7. Una vuelta por semana, y el 31/01 se mide</h2>
+<p>Pasá una vez por semana por cada local: contá cuántos se vendieron <b>de cada diseño</b>, cobrá y reponé. Así sabés qué foto se vende y qué local rinde.</p>
+<div class="scroll"><table>
+<thead><tr><th>Al 31/01 vendiste…</th><th>Qué hacés</th></tr></thead>
+<tbody>
+<tr><td class="n">200 o más, o 2 locales te piden más</td><td>Funciona. Reimprimí solo los diseños que se vendieron y preparate para el invierno.</td></tr>
+<tr><td class="n">entre 95 y 199</td><td>Recuperaste la plata. Quedate con los mejores locales y diseños y probá en invierno.</td></tr>
+<tr><td class="n">menos de 95</td><td>No recuperó lo invertido. Guardalo hasta julio.</td></tr>
+</tbody></table></div>
+<p class="small">Lo que vas a gastar en total, aproximado: 400 stickers más bolsitas y 5 exhibidores, unos $155.000. Recuperás la plata con ~95 stickers vendidos.</p>
+</div>
+</article>
+
+</div></main>
+
+<footer class="band"><div class="wrap">
+<p>Precios de stickers consultados en Sofite el 03/12/2026. El precio de venta, el porcentaje de los locales y los costos de bolsitas y exhibidores son estimaciones a confirmar en la recorrida. Armado el 3 de diciembre de 2026.</p>
+</div></footer>
+
+<script>
+{
+const KEY='stk-lucia-v1';
+let st={pasos:{},locs:[]};
+try{const raw=localStorage.getItem(KEY);if(raw)st=Object.assign(st,JSON.parse(raw))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+while(st.locs.length<8)st.locs.push({n:'',a:'',m:'',x:''});
+
+document.querySelectorAll('.step').forEach(s=>{
+  const b=s.querySelector('.tick');
+  const upd=()=>{s.classList.toggle('done',!!st.pasos[s.id]);b.setAttribute('aria-pressed',st.pasos[s.id]?'true':'false')};
+  upd();
+  b.addEventListener('click',()=>{st.pasos[s.id]=!st.pasos[s.id];save();upd()});
+});
+
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.copy).textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copiado ✓'}catch(e){b.textContent='Seleccionalo a mano'}
+  setTimeout(()=>{b.textContent=b.dataset.copy==='m-guion'?'Copiar guion':b.dataset.copy==='m-remito'?'Copiar remito':'Copiar mensaje'},1800);
+}));
+
+const box=document.getElementById('locales');
+const render=()=>{
+  box.innerHTML=st.locs.map((l,i)=>`<div class="loc ${l.a==='si'?'si':''}">
+    <input class="nombre" id="ln${i}" data-i="${i}" data-k="n" placeholder="Local ${i+1}" value="${esc(l.n)}" aria-label="Nombre del local ${i+1}">
+    <select id="la${i}" data-i="${i}" data-k="a" aria-label="¿Acepta? local ${i+1}">
+      <option value="" ${l.a===''?'selected':''}>¿Acepta?</option>
+      <option value="si" ${l.a==='si'?'selected':''}>Sí</option>
+      <option value="piensa" ${l.a==='piensa'?'selected':''}>Lo piensa</option>
+      <option value="no" ${l.a==='no'?'selected':''}>No</option>
+    </select>
+    <select id="lm${i}" data-i="${i}" data-k="m" aria-label="Modalidad local ${i+1}">
+      <option value="" ${l.m===''?'selected':''}>Modalidad</option>
+      <option value="consig" ${l.m==='consig'?'selected':''}>Consignación</option>
+      <option value="compra" ${l.m==='compra'?'selected':''}>Compra</option>
+    </select>
+    <input class="nota" id="lx${i}" data-i="${i}" data-k="x" placeholder="% del local, imanes por semana, dónde lo pone…" value="${esc(l.x)}" aria-label="Notas local ${i+1}">
+  </div>`).join('');
+  verdict();
+};
+box.addEventListener('input',e=>{const t=e.target;if(!t.dataset.k)return;st.locs[+t.dataset.i][t.dataset.k]=t.value;save();if(t.tagName==='SELECT'){t.closest('.loc').classList.toggle('si',st.locs[+t.dataset.i].a==='si');verdict()}});
+
+function verdict(){
+  const si=st.locs.filter(l=>l.a==='si').length;
+  const vistos=st.locs.filter(l=>l.a).length;
+  document.getElementById('meter').innerHTML=st.locs.map((_,i)=>`<span class="${i<si?'on':''} ${i===3?'goal':''}"></span>`).join('');
+  const v=document.getElementById('verdict'),s=document.getElementById('verdict-sub');
+  if(si>=4){v.textContent=`${si} locales dijeron que sí: imprimí.`;s.textContent='Pasá al paso 6. Pedí la tirada completa: 8 diseños × 50.'}
+  else if(si===3){v.textContent='3 locales dijeron que sí: tirada chica.';s.textContent='Imprimí solo los 4 diseños más fuertes, o recorré 2 locales más antes de decidir.'}
+  else if(vistos>=8){v.textContent=`${si} de 8: guardalo para julio.`;s.textContent='No gastaste nada. En invierno se vuelve a probar, o antes si algún local te lo pide.'}
+  else{v.textContent=`${si} de 4 sí necesarios`;s.textContent=`Llevás ${vistos} de 8 locales anotados. La meta es la cuarta barra.`}
+}
+document.getElementById('reset').addEventListener('click',()=>{st.locs=st.locs.map(()=>({n:'',a:'',m:'',x:''}));save();render()});
+render();
+}
+</script>
+</body>
+</html>
