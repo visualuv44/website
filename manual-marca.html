@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VISUALUV — Manual de Identidad de Marca</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Manual de identidad de marca de VISUALUV — Lucía Rocca, fotografía y audiovisual. El Bolsón, Patagonia.">
+<link rel="icon" href="favicon.ico" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Space+Grotesk:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e0c0a;
+    --bg-2: #15110e;
+    --ink: #ece4d8;
+    --muted: #8d8378;
+    --accent: #ff5c28;
+    --line: rgba(236, 228, 216, 0.14);
+    --font-display: "Syne", sans-serif;
+    --font-body: "Space Grotesk", sans-serif;
+    --font-serif: "Fraunces", serif;
+    --pad: clamp(20px, 5vw, 88px);
+    --ease: cubic-bezier(0.65, 0.05, 0, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-weight: 300;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  ::selection { background: var(--accent); color: var(--bg); }
+
+  em { font-family: var(--font-serif); font-style: italic; font-weight: 300; }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  /* ─── GRAIN ─── */
+  .grain {
+    position: fixed; inset: -100%;
+    z-index: 120; pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation: grain 0.9s steps(4) infinite;
+  }
+  @keyframes grain {
+    0% { transform: translate(0, 0); }
+    25% { transform: translate(-3%, 2%); }
+    50% { transform: translate(2%, -3%); }
+    75% { transform: translate(-2%, -2%); }
+    100% { transform: translate(3%, 3%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .grain { animation: none; } }
+
+  /* ─── LAYOUT ─── */
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 var(--pad); }
+  section { padding: clamp(64px, 9vw, 130px) 0; border-top: 1px solid var(--line); }
+
+  .kicker {
+    display: flex; align-items: baseline; gap: 14px;
+    font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--muted); margin-bottom: 28px;
+  }
+  .kicker b { color: var(--accent); font-weight: 500; font-variant-numeric: tabular-nums; }
+
+  h2.title {
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(30px, 5.2vw, 68px); line-height: 1;
+    text-transform: uppercase; margin-bottom: clamp(28px, 4vw, 52px);
+  }
+  h2.title em { text-transform: none; color: var(--accent); font-weight: 300; }
+
+  h3 {
+    font-family: var(--font-display); font-weight: 600;
+    font-size: 15px; letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  p.lead { font-size: clamp(18px, 2.2vw, 26px); line-height: 1.5; max-width: 62ch; color: var(--ink); }
+  p.body { font-size: 15px; color: var(--muted); max-width: 60ch; }
+  p.body + p.body { margin-top: 14px; }
+
+  .grid { display: grid; gap: clamp(20px, 3vw, 40px); }
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  @media screen and (max-width: 760px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  /* ─── COVER ─── */
+  .cover {
+    min-height: 100svh; display: flex; flex-direction: column;
+    justify-content: space-between; padding-top: clamp(40px, 8vh, 90px);
+    padding-bottom: clamp(28px, 5vh, 56px); border-top: 0;
+  }
+  .cover-top { display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+  .cover-mark img, .foot-mark img { display: block; width: 100%; height: auto; }
+  .cover-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .cover-bottom .doc { font-family: var(--font-display); font-weight: 600; font-size: clamp(16px, 2vw, 22px); }
+  .cover-bottom .meta { text-align: right; font-size: 13px; color: var(--muted); }
+
+  /* ─── COLOR SWATCHES ─── */
+  .swatch { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+  .swatch .chip { height: 150px; }
+  .swatch .info { padding: 16px 18px; display: flex; flex-direction: column; gap: 4px; }
+  .swatch .name { font-family: var(--font-display); font-weight: 600; font-size: 14px; letter-spacing: 0.06em; }
+  .swatch .hex { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; text-transform: uppercase; }
+  .swatch .use { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+  /* ─── TYPE SPECIMENS ─── */
+  .type-card { border: 1px solid var(--line); border-radius: 4px; padding: clamp(22px, 3vw, 36px); }
+  .type-big { font-size: clamp(46px, 8vw, 92px); line-height: 0.95; margin-bottom: 18px; }
+  .type-display { font-family: var(--font-display); font-weight: 800; text-transform: uppercase; }
+  .type-bodyf { font-family: var(--font-body); font-weight: 300; }
+  .type-serif { font-family: var(--font-serif); font-style: italic; font-weight: 300; }
+  .type-meta { display: flex; gap: 20px; flex-wrap: wrap; font-size: 12px; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; border-top: 1px solid var(--line); padding-top: 16px; }
+  .type-meta b { color: var(--ink); font-weight: 500; }
+  .glyphs { font-size: 22px; letter-spacing: 0.04em; color: var(--ink); word-spacing: 6px; }
+
+  /* ─── ELEMENTOS ─── */
+  .tile { border: 1px solid var(--line); border-radius: 4px; padding: clamp(22px, 3vw, 32px); display: flex; flex-direction: column; gap: 14px; min-height: 200px; }
+  .tile .demo { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 90px; }
+  .ast-demo { font-family: var(--font-display); font-weight: 800; color: var(--accent); font-size: 64px; }
+  .marquee-demo { width: 100%; overflow: hidden; white-space: nowrap; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 12px 0; }
+  .marquee-demo span { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: 20px; letter-spacing: 0.02em; }
+  .marquee-demo .sep { color: var(--accent); }
+  .cursor-demo { width: 64px; height: 64px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: var(--bg); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .num-demo { font-family: var(--font-body); font-size: 38px; color: var(--accent); font-variant-numeric: tabular-nums; }
+
+  /* ─── DO / DON'T ─── */
+  .rules { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(18px, 3vw, 36px); }
+  @media screen and (max-width: 760px) { .rules { grid-template-columns: 1fr; } }
+  .rule-col h3 span { color: var(--ink); }
+  .rule-col.do h3::before { content: "✓"; color: var(--accent); margin-right: 8px; }
+  .rule-col.dont h3::before { content: "✕"; color: var(--muted); margin-right: 8px; }
+  .rule-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+  .rule-col li { font-size: 14px; color: var(--muted); padding-left: 18px; position: relative; }
+  .rule-col li::before { content: "—"; position: absolute; left: 0; color: var(--line); }
+
+  /* ─── VOZ ─── */
+  .voice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(18px, 3vw, 36px); }
+  @media screen and (max-width: 760px) { .voice-grid { grid-template-columns: 1fr; } }
+  .voice-item { border-left: 1px solid var(--line); padding-left: 20px; }
+  .voice-item h3 { color: var(--accent); }
+  blockquote { font-family: var(--font-serif); font-style: italic; font-size: clamp(20px, 3vw, 32px); line-height: 1.4; max-width: 24ch; }
+
+  .list-clean { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  .list-clean li { display: grid; grid-template-columns: 40px 1fr; gap: 18px; align-items: baseline; border-bottom: 1px solid var(--line); padding-bottom: 16px; }
+  .list-clean .n { font-size: 13px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .list-clean .t { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(20px, 3vw, 30px); }
+  .list-clean .d { display: block; font-family: var(--font-body); font-weight: 300; text-transform: none; font-size: 14px; color: var(--muted); margin-top: 6px; }
+
+  /* ─── FOOTER ─── */
+  footer { border-top: 1px solid var(--line); padding: clamp(48px, 7vw, 90px) 0; }
+  .foot-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+  .foot-mark { width: min(100%, 620px); }
+  .foot-meta { font-size: 13px; color: var(--muted); text-align: right; line-height: 1.8; }
+  .credit { margin-top: 28px; font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+
+  /* ─── LOGO: VERSIONES Y DESCARGAS ─── */
+  .stage { border: 1px solid var(--line); border-radius: 4px; min-height: 240px; padding: 24px; display: flex; align-items: center; justify-content: center; background: var(--bg-2); }
+  /* padding = altura de letra: 681/8833 del ancho del logo */
+  .safe { width: 86%; padding: 6.6%; border: 1px dashed var(--muted); }
+  .logo-notes { margin-top: clamp(32px, 4vw, 52px); }
+  .versions { display: grid; grid-template-columns: 2fr 2fr 1fr 1fr; gap: 14px; margin-top: clamp(32px, 4vw, 52px); }
+  .ver { border: 1px solid var(--line); border-radius: 4px; height: 150px; padding: 12px; display: flex; align-items: center; justify-content: center; }
+  .ver img { width: 76%; }
+  .ver img.iso { width: auto; height: 42px; }
+  .type-meta { margin-top: 18px; }
+  #elementos .grid-3 > * { min-width: 0; }
+  @media screen and (min-width: 761px) { .marquee-demo span { font-size: clamp(9px, 0.97vw, 12.6px); } }
+  .grain-demo { position: relative; overflow: hidden; background: var(--bg-2); border-radius: 4px; }
+  .grain-demo::before { content: ""; position: absolute; inset: 0; opacity: 0.22; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+  .grain-demo span { position: relative; }
+
+  .dl-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 32px; flex-wrap: wrap; margin-bottom: clamp(28px, 4vw, 48px); }
+  .formats { display: grid; gap: 8px; font-size: 15px; }
+  .formats div { display: grid; grid-template-columns: 52px 1fr; }
+  .formats dt { font-weight: 500; }
+  .formats dd { color: var(--muted); }
+  .dl-all { background: var(--accent); color: var(--bg); font-weight: 500; padding: 15px 24px; border-radius: 4px; white-space: nowrap; }
+  .dl-all:hover { background: var(--ink); }
+  .dl-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(16px, 2vw, 28px); }
+  .dl { border: 1px solid var(--line); border-radius: 4px; overflow: hidden; break-inside: avoid; }
+  .dl-view { height: 200px; display: flex; align-items: center; justify-content: center; }
+  .dl-view img { width: 66%; }
+  .dl-view img.sq { width: auto; height: 150px; }
+  .dl-view img.iso { width: auto; height: 72px; }
+  .dl-info { padding: 18px 20px 20px; border-top: 1px solid var(--line); }
+  .dl-info h3 { letter-spacing: 0.04em; text-transform: none; margin-bottom: 2px; }
+  .dl-info p { font-size: 14px; color: var(--muted); }
+  .dl-links { display: flex; gap: 8px; margin-top: 14px; }
+  .dl-links a { border: 1px solid var(--line); border-radius: 4px; color: var(--ink); font-size: 13px; padding: 9px 14px; }
+  .dl-links a:hover { border-color: var(--accent); color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  @media screen and (max-width: 760px) {
+    .dl-grid { grid-template-columns: 1fr; }
+    .versions { grid-template-columns: 1fr 1fr; }
+    .dl-links a { flex: 1; text-align: center; padding: 11px 0; }
+    .foot-meta { text-align: left; }
+  }
+
+  /* ─── PRINT / PDF: una sección por hoja A4 ─── */
+  @media print {
+    @page { size: A4; margin: 0; }
+    html, body { background: var(--bg) !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .grain { display: none; }
+    .wrap { padding: 0 15mm; width: 100%; }
+    .cover { height: 296.5mm; min-height: 0; padding: 18mm 15mm; }
+    section { min-height: 296.5mm; padding: 18mm 0 12mm; border-top: 0; break-before: page; break-inside: avoid; }
+    h2.title { font-size: 46px; margin-bottom: 36px; }
+    p.lead { font-size: 24px; }
+    .grid { gap: 26px; }
+    #esencia .grid-3, #fotografia .grid-2, .voice-grid, .rules { grid-template-columns: 1fr; gap: 40px; }
+    #esencia p.body, #voz p.body, .rule-col li, #fotografia p.body { font-size: 18px; }
+    #esencia h3, #voz h3, .rule-col h3 { font-size: 18px; }
+    #logotipo .grid-2 { grid-template-columns: 1fr; }
+    #logotipo .stage { min-height: 250px; }
+    #color .grid-3, #elementos .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #color .chip { height: 92px; }
+    #elementos .tile { min-height: 240px; padding: 22px; }
+    .type-card { padding: 26px 30px; }
+    .type-big { font-size: 72px; }
+    .type-meta { margin-top: 18px; }
+    .marquee-demo span { font-size: 13px; }
+    blockquote { font-size: 34px; }
+    #descargas { padding-top: 13mm; padding-bottom: 0; }
+    #descargas .title { font-size: 40px; margin-bottom: 22px; }
+    .dl-top { margin-bottom: 20px; flex-wrap: nowrap; align-items: center; }
+    .formats { gap: 3px; font-size: 13px; }
+    .dl-grid { gap: 13px; }
+    .dl-view { height: 80px; }
+    .dl-view img { width: 56%; }
+    .dl-view img.sq { height: 70px; }
+    .dl-view img.iso { height: 46px; }
+    .dl-info { padding: 10px 14px 12px; }
+    .dl-info h3 { font-size: 14px; }
+    .dl-info p { font-size: 12px; }
+    .dl-links { margin-top: 8px; }
+    .dl-links a { font-size: 12px; padding: 4px 12px; }
+    footer { break-before: page; border: 0; height: 296.5mm; padding: 18mm 0; }
+    footer .wrap { height: 100%; display: flex; flex-direction: column; justify-content: flex-end; }
+    .foot-mark { width: 100%; margin-bottom: 20px; }
+    .foot-meta { text-align: left; }
+  }
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- PORTADA -->
+<header class="cover wrap">
+  <div class="cover-top">
+    <span>Manual de Identidad</span>
+    <span>El Bolsón · Patagonia</span>
+  </div>
+  <h1 class="cover-mark"><img src="img/logo/logo-visualuv.svg" alt="VISUALUV" width="8833" height="681"></h1>
+  <div class="cover-bottom">
+    <div class="doc">Brand Book — Lucía Rocca<br>Fotografía &amp; Audiovisual</div>
+    <div class="meta">41°58′S — 71°31′O<br>Edición <span id="anio"></span> · v1.1</div>
+  </div>
+</header>
+
+<!-- 01 ESENCIA -->
+<section id="esencia">
+  <div class="wrap">
+    <div class="kicker"><b>01</b> Esencia</div>
+    <h2 class="title">La <em>marca</em> en una frase</h2>
+    <p class="lead">VISUALUV es la mirada de Lucía Rocca: imágenes con <em>sensibilidad, estética y narrativa</em> desde El Bolsón. Fotografía y video que se adaptan a la identidad de quien está delante de la cámara.</p>
+    <div class="grid grid-3" style="margin-top: clamp(40px, 6vw, 72px)">
+      <div>
+        <h3>Personalidad</h3>
+        <p class="body">Editorial, cálida y artesanal. Oscura sin ser fría: el negro tierra y el grano analógico le dan textura de película. Cercana en el trato, exigente en la imagen.</p>
+      </div>
+      <div>
+        <h3>Territorio</h3>
+        <p class="body">Patagonia andina. La comarca, su luz, su gente y su energía son parte de la marca. La identidad nace del lugar y vuelve a él.</p>
+      </div>
+      <div>
+        <h3>Promesa</h3>
+        <p class="body">Cada propuesta se adapta a quien está delante de la cámara. Respuesta de presupuesto en 24 hs. Disponible para proyectos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 LOGOTIPO -->
+<section id="logotipo">
+  <div class="wrap">
+    <div class="kicker"><b>02</b> Logotipo</div>
+    <h2 class="title">El <em>signo</em></h2>
+    <div class="grid grid-2" style="align-items:center">
+      <div>
+        <p class="body">El logotipo es la palabra <strong style="color:var(--ink)">VISUALUV</strong> compuesta en Syne ExtraBold, en mayúsculas. Juega con la doble lectura: <strong style="color:var(--ink)">VISUAL</strong> + <strong style="color:var(--accent)">LUV</strong> (love). La sílaba <strong style="color:var(--accent)">LUV</strong> se destaca en naranja y la acompaña un <strong style="color:var(--accent)">asterisco *</strong> como firma: el guiño afectivo de la marca.</p>
+        <p class="body">El nombre se escribe siempre junto y en mayúsculas: <strong style="color:var(--ink)">VISUALUV</strong>. Nunca “Visual UV” ni “VisuaLuv”.</p>
+        <p class="body">El logo no se vuelve a tipear: se usan siempre los archivos de la <a href="#descargas">sección 09</a>.</p>
+      </div>
+      <div class="stage"><img src="img/logo/logo-visualuv.svg" alt="Logotipo VISUALUV con su área de seguridad" class="safe"></div>
+    </div>
+    <div class="grid grid-3 logo-notes">
+      <div>
+        <h3>Área de seguridad</h3>
+        <p class="body">Alrededor del logo, un margen libre igual a la altura de una letra. Es la línea punteada del ejemplo.</p>
+      </div>
+      <div>
+        <h3>Tamaño mínimo</h3>
+        <p class="body">Logotipo: 90&nbsp;px de ancho en pantalla. En espacios más chicos o cuadrados, usá el isotipo.</p>
+      </div>
+      <div>
+        <h3>Isotipo</h3>
+        <p class="body">La V con el asterisco. Para foto de perfil, favicon, sellos y marca de agua.</p>
+      </div>
+    </div>
+    <div class="versions">
+      <div class="ver" style="background:#0e0c0a"><img src="img/logo/descargas/visualuv-logo-fondo-oscuro.svg" alt="Logo sobre fondo oscuro"></div>
+      <div class="ver" style="background:#ece4d8"><img src="img/logo/descargas/visualuv-logo-fondo-claro.svg" alt="Logo sobre fondo claro"></div>
+      <div class="ver" style="background:#15110e"><img class="iso" src="img/logo/descargas/visualuv-isotipo-fondo-oscuro.svg" alt="Isotipo sobre fondo oscuro"></div>
+      <div class="ver" style="background:#ece4d8"><img class="iso" src="img/logo/descargas/visualuv-isotipo-fondo-claro.svg" alt="Isotipo sobre fondo claro"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 03 COLOR -->
+<section id="color">
+  <div class="wrap">
+    <div class="kicker"><b>03</b> Color</div>
+    <h2 class="title">Paleta <em>tierra</em></h2>
+    <p class="body" style="margin-bottom:clamp(32px,4vw,52px)">Base oscura cálida con un único acento vibrante. El naranja es la voz de la marca: úsalo con criterio, para una sola cosa por vista (un dato, un signo, un enlace).</p>
+    <div class="grid grid-3">
+      <div class="swatch">
+        <div class="chip" style="background:#0e0c0a"></div>
+        <div class="info"><span class="name">Negro tierra</span><span class="hex">#0E0C0A</span><span class="hex">RGB 14 · 12 · 10</span><span class="use">Fondo principal</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#15110e"></div>
+        <div class="info"><span class="name">Marrón humo</span><span class="hex">#15110E</span><span class="hex">RGB 21 · 17 · 14</span><span class="use">Fondo secundario / bloques</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#ece4d8"></div>
+        <div class="info"><span class="name">Hueso</span><span class="hex">#ECE4D8</span><span class="hex">RGB 236 · 228 · 216</span><span class="use">Texto principal</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#8d8378"></div>
+        <div class="info"><span class="name">Topo</span><span class="hex">#8D8378</span><span class="hex">RGB 141 · 131 · 120</span><span class="use">Texto secundario / metadatos</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:#ff5c28"></div>
+        <div class="info"><span class="name">Naranja VISUALUV</span><span class="hex">#FF5C28</span><span class="hex">RGB 255 · 92 · 40</span><span class="use">Acento único · enlaces · signos</span></div>
+      </div>
+      <div class="swatch">
+        <div class="chip" style="background:linear-gradient(135deg,#0e0c0a,rgba(236,228,216,0.14))"></div>
+        <div class="info"><span class="name">Línea</span><span class="hex">Hueso al 14%</span><span class="use">Bordes y divisores</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 TIPOGRAFÍA -->
+<section id="tipografia">
+  <div class="wrap">
+    <div class="kicker"><b>04</b> Tipografía</div>
+    <h2 class="title">Tres <em>voces</em></h2>
+    <div class="grid" style="gap:clamp(18px,2.5vw,28px)">
+      <div class="type-card">
+        <div class="type-big type-display">Syne</div>
+        <p class="body">Display / titulares. ExtraBold (800) y Bold (700), siempre en MAYÚSCULAS para títulos y el logo. Es la cara fuerte y editorial de la marca.</p>
+        <div class="type-meta"><span>Pesos: <b>400 · 500 · 600 · 700 · 800</b></span><span>Uso: <b>Logo, títulos, nav</b></span></div>
+      </div>
+      <div class="type-card">
+        <div class="type-big type-bodyf">Space Grotesk</div>
+        <p class="body">Texto y datos. Light (300) para párrafos; mayúsculas con tracking amplio para etiquetas, números y metadatos. Limpia, técnica, legible.</p>
+        <div class="type-meta"><span>Pesos: <b>300 · 400 · 500</b></span><span>Uso: <b>Cuerpo, UI, números</b></span></div>
+      </div>
+      <div class="type-card">
+        <div class="type-big type-serif">Fraunces italic</div>
+        <p class="body">Acento expresivo. Solo en <em>itálica</em>, peso liviano, para palabras sueltas dentro de un título o citas. Aporta el toque sensible y editorial. Nunca para bloques largos.</p>
+        <div class="type-meta"><span>Estilo: <b>Italic 300 / 400</b></span><span>Uso: <b>Énfasis, citas</b></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 ELEMENTOS -->
+<section id="elementos">
+  <div class="wrap">
+    <div class="kicker"><b>05</b> Sistema gráfico</div>
+    <h2 class="title">Elementos <em>de marca</em></h2>
+    <div class="grid grid-3">
+      <div class="tile">
+        <h3>Asterisco *</h3>
+        <div class="demo"><span class="ast-demo">*</span></div>
+        <p class="body">La firma. Acompaña al logo y cierra frases clave. El gesto afectivo del “LUV”.</p>
+      </div>
+      <div class="tile">
+        <h3>Grano</h3>
+        <div class="demo grain-demo"><span style="color:var(--muted); font-size:12px; letter-spacing:0.1em">TEXTURA FILM 5%</span></div>
+        <p class="body">Capa de ruido sutil sobre todo el sitio. Da textura analógica, de película.</p>
+      </div>
+      <div class="tile">
+        <h3>Numeración</h3>
+        <div class="demo"><span class="num-demo">01 — 09</span></div>
+        <p class="body">Índices en naranja, tabulares. Ordenan secciones, series y servicios.</p>
+      </div>
+      <div class="tile">
+        <h3>Cursor</h3>
+        <div class="demo"><span class="cursor-demo">Ver</span></div>
+        <p class="body">Punto naranja que se expande con etiqueta sobre elementos interactivos.</p>
+      </div>
+      <div class="tile">
+        <h3>Línea / divisor</h3>
+        <div class="demo"><div style="width:100%; height:1px; background:var(--line)"></div></div>
+        <p class="body">Hairline al 14%. Estructura editorial: separa sin pesar.</p>
+      </div>
+      <div class="tile">
+        <h3>Marquee</h3>
+        <div class="demo"><div class="marquee-demo"><span>Eventos <span class="sep">✺</span> Producto <span class="sep">✺</span> Retrato</span></div></div>
+        <p class="body">Cinta en movimiento con el símbolo ✺ como separador entre conceptos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 06 FOTOGRAFÍA -->
+<section id="fotografia">
+  <div class="wrap">
+    <div class="kicker"><b>06</b> Fotografía</div>
+    <h2 class="title">Dirección de <em>imagen</em></h2>
+    <div class="grid grid-2">
+      <div>
+        <p class="lead" style="font-size:clamp(17px,2vw,22px)">La fotografía es la marca. El sistema gráfico existe para enmarcarla, nunca para competir con ella.</p>
+        <p class="body" style="margin-top:20px">Luz natural y honesta, color cálido, grano permitido. Composición con aire. Foco en el gesto, la mirada y la energía del momento más que en la pose perfecta.</p>
+      </div>
+      <ul class="list-clean">
+        <li><span class="n">01</span><span class="t">Eventos<span class="d">Recitales, fiestas y festivales — la energía en movimiento.</span></span></li>
+        <li><span class="n">02</span><span class="t">Producto<span class="d">Artesanal, gastronómico, cosmética natural — con identidad de territorio.</span></span></li>
+        <li><span class="n">03</span><span class="t">Retrato<span class="d">Personas, miradas y gestos — identidad patagónica.</span></span></li>
+        <li><span class="n">04</span><span class="t">Contenido<span class="d">Reels, redes y video para marcas.</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 07 VOZ Y TONO -->
+<section id="voz">
+  <div class="wrap">
+    <div class="kicker"><b>07</b> Voz &amp; tono</div>
+    <h2 class="title">Cómo <em>hablamos</em></h2>
+    <blockquote>“Imágenes con sensibilidad, estética y narrativa.”</blockquote>
+    <div class="voice-grid" style="margin-top:clamp(36px,5vw,60px)">
+      <div class="voice-item">
+        <h3>Primera persona</h3>
+        <p class="body">Habla Lucía. “Soy Lucía. Creo imágenes que…”. Cercano, directo, sin corporativismo.</p>
+      </div>
+      <div class="voice-item">
+        <h3>Breve y editorial</h3>
+        <p class="body">Frases cortas, sustantivos concretos. Español rioplatense neutro (“arrastrá”, “hablemos”).</p>
+      </div>
+      <div class="voice-item">
+        <h3>Sensible, no cursi</h3>
+        <p class="body">Emoción contenida. Se nombran las cosas por su nombre: eventos, producto, retrato, territorio.</p>
+      </div>
+      <div class="voice-item">
+        <h3>Invita a la acción</h3>
+        <p class="body">“Hablemos”, “Disponible para proyectos”, “Arrastrá el scroll →”. Abierta y disponible.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 USOS -->
+<section id="usos">
+  <div class="wrap">
+    <div class="kicker"><b>08</b> Buenas prácticas</div>
+    <h2 class="title">Sí <em>y</em> no</h2>
+    <div class="rules">
+      <div class="rule-col do">
+        <h3><span>Hacer</span></h3>
+        <ul>
+          <li>Usar el naranja para una sola cosa por vista.</li>
+          <li>Dejar respirar la fotografía con fondo oscuro y aire.</li>
+          <li>Escribir VISUALUV junto, en mayúsculas.</li>
+          <li>Reservar Fraunces itálica para énfasis puntual.</li>
+          <li>Mantener el grano sutil (≈5%).</li>
+          <li>Numerar y ordenar con índices tabulares.</li>
+        </ul>
+      </div>
+      <div class="rule-col dont">
+        <h3><span>Evitar</span></h3>
+        <ul>
+          <li>Fondos claros como base. Si no hay opción (papel, documentos), va el logo para fondo claro.</li>
+          <li>Pintar de naranja bloques grandes de texto.</li>
+          <li>Deformar, rotar, recolorear o volver a tipear el logo.</li>
+          <li>Mezclar otras tipografías al sistema.</li>
+          <li>Saturar de grano o de efectos.</li>
+          <li>Centrar todo: la marca es editorial y asimétrica.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 DESCARGAS -->
+<section id="descargas">
+  <div class="wrap">
+    <div class="kicker"><b>09</b> Descargas</div>
+    <h2 class="title">El logo, <em>listo para usar</em></h2>
+    <div class="dl-top">
+      <dl class="formats">
+        <div><dt>SVG</dt><dd>Web y diseño. Se agranda sin perder calidad.</dd></div>
+        <div><dt>PDF</dt><dd>Imprenta, stickers y cartelería. Vectorial.</dd></div>
+        <div><dt>PNG</dt><dd>Redes, video y marca de agua. Fondo transparente, salvo en los cuadrados.</dd></div>
+        <div><dt>JPG</dt><dd>Documentos y WhatsApp. Con fondo incluido.</dd></div>
+      </dl>
+      <a class="dl-all" href="img/logo/descargas/visualuv-logos.zip" download="visualuv-logos.zip">Descargar todo (ZIP)</a>
+    </div>
+    <div class="dl-grid">
+      <article class="dl">
+        <div class="dl-view" style="background:#0e0c0a"><img class="" src="img/logo/descargas/visualuv-logo-fondo-oscuro.svg" alt=""></div>
+        <div class="dl-info"><h3>Logo principal</h3><p>Sobre negro o fotos oscuras</p><div class="dl-links"><a href="img/logo/descargas/visualuv-logo-fondo-oscuro.svg" download="visualuv-logo-fondo-oscuro.svg" aria-label="Descargar Logo principal en SVG">SVG</a><a href="img/logo/descargas/visualuv-logo-fondo-oscuro.pdf" download="visualuv-logo-fondo-oscuro.pdf" aria-label="Descargar Logo principal en PDF">PDF</a><a href="img/logo/descargas/visualuv-logo-fondo-oscuro.png" download="visualuv-logo-fondo-oscuro.png" aria-label="Descargar Logo principal en PNG">PNG</a><a href="img/logo/descargas/visualuv-logo-fondo-oscuro.jpg" download="visualuv-logo-fondo-oscuro.jpg" aria-label="Descargar Logo principal en JPG">JPG</a></div></div>
+      </article>
+      <article class="dl">
+        <div class="dl-view" style="background:#ece4d8"><img class="" src="img/logo/descargas/visualuv-logo-fondo-claro.svg" alt=""></div>
+        <div class="dl-info"><h3>Logo para fondo claro</h3><p>Sobre blanco, papel o fotos claras</p><div class="dl-links"><a href="img/logo/descargas/visualuv-logo-fondo-claro.svg" download="visualuv-logo-fondo-claro.svg" aria-label="Descargar Logo para fondo claro en SVG">SVG</a><a href="img/logo/descargas/visualuv-logo-fondo-claro.pdf" download="visualuv-logo-fondo-claro.pdf" aria-label="Descargar Logo para fondo claro en PDF">PDF</a><a href="img/logo/descargas/visualuv-logo-fondo-claro.png" download="visualuv-logo-fondo-claro.png" aria-label="Descargar Logo para fondo claro en PNG">PNG</a><a href="img/logo/descargas/visualuv-logo-fondo-claro.jpg" download="visualuv-logo-fondo-claro.jpg" aria-label="Descargar Logo para fondo claro en JPG">JPG</a></div></div>
+      </article>
+      <article class="dl">
+        <div class="dl-view" style="background:#0e0c0a"><img class="" src="img/logo/descargas/visualuv-logo-una-tinta-hueso.svg" alt=""></div>
+        <div class="dl-info"><h3>Una tinta, hueso</h3><p>Marca de agua sobre fotos oscuras</p><div class="dl-links"><a href="img/logo/descargas/visualuv-logo-una-tinta-hueso.svg" download="visualuv-logo-una-tinta-hueso.svg" aria-label="Descargar Una tinta, hueso en SVG">SVG</a><a href="img/logo/descargas/visualuv-logo-una-tinta-hueso.pdf" download="visualuv-logo-una-tinta-hueso.pdf" aria-label="Descargar Una tinta, hueso en PDF">PDF</a><a href="img/logo/descargas/visualuv-logo-una-tinta-hueso.png" download="visualuv-logo-una-tinta-hueso.png" aria-label="Descargar Una tinta, hueso en PNG">PNG</a><a href="img/logo/descargas/visualuv-logo-una-tinta-hueso.jpg" download="visualuv-logo-una-tinta-hueso.jpg" aria-label="Descargar Una tinta, hueso en JPG">JPG</a></div></div>
+      </article>
+      <article class="dl">
+        <div class="dl-view" style="background:#ece4d8"><img class="" src="img/logo/descargas/visualuv-logo-una-tinta-negro.svg" alt=""></div>
+        <div class="dl-info"><h3>Una tinta, negro</h3><p>Sellos, grabados, impresión B/N</p><div class="dl-links"><a href="img/logo/descargas/visualuv-logo-una-tinta-negro.svg" download="visualuv-logo-una-tinta-negro.svg" aria-label="Descargar Una tinta, negro en SVG">SVG</a><a href="img/logo/descargas/visualuv-logo-una-tinta-negro.pdf" download="visualuv-logo-una-tinta-negro.pdf" aria-label="Descargar Una tinta, negro en PDF">PDF</a><a href="img/logo/descargas/visualuv-logo-una-tinta-negro.png" download="visualuv-logo-una-tinta-negro.png" aria-label="Descargar Una tinta, negro en PNG">PNG</a><a href="img/logo/descargas/visualuv-logo-una-tinta-negro.jpg" download="visualuv-logo-una-tinta-negro.jpg" aria-label="Descargar Una tinta, negro en JPG">JPG</a></div></div>
+      </article>
+      <article class="dl">
+        <div class="dl-view" style="background:#15110e"><img class="sq" src="img/logo/descargas/visualuv-logo-cuadrado.svg" alt=""></div>
+        <div class="dl-info"><h3>Logo cuadrado</h3><p>Publicaciones y fichas</p><div class="dl-links"><a href="img/logo/descargas/visualuv-logo-cuadrado.svg" download="visualuv-logo-cuadrado.svg" aria-label="Descargar Logo cuadrado en SVG">SVG</a><a href="img/logo/descargas/visualuv-logo-cuadrado.pdf" download="visualuv-logo-cuadrado.pdf" aria-label="Descargar Logo cuadrado en PDF">PDF</a><a href="img/logo/descargas/visualuv-logo-cuadrado.png" download="visualuv-logo-cuadrado.png" aria-label="Descargar Logo cuadrado en PNG">PNG</a><a href="img/logo/descargas/visualuv-logo-cuadrado.jpg" download="visualuv-logo-cuadrado.jpg" aria-label="Descargar Logo cuadrado en JPG">JPG</a></div></div>
+      </article>
+      <article class="dl">
+        <div class="dl-view" style="background:#15110e"><img class="sq" src="img/logo/descargas/visualuv-isotipo-perfil.svg" alt=""></div>
+        <div class="dl-info"><h3>Isotipo de perfil</h3><p>Foto de Instagram y WhatsApp</p><div class="dl-links"><a href="img/logo/descargas/visualuv-isotipo-perfil.svg" download="visualuv-isotipo-perfil.svg" aria-label="Descargar Isotipo de perfil en SVG">SVG</a><a href="img/logo/descargas/visualuv-isotipo-perfil.pdf" download="visualuv-isotipo-perfil.pdf" aria-label="Descargar Isotipo de perfil en PDF">PDF</a><a href="img/logo/descargas/visualuv-isotipo-perfil.png" download="visualuv-isotipo-perfil.png" aria-label="Descargar Isotipo de perfil en PNG">PNG</a><a href="img/logo/descargas/visualuv-isotipo-perfil.jpg" download="visualuv-isotipo-perfil.jpg" aria-label="Descargar Isotipo de perfil en JPG">JPG</a></div></div>
+      </article>
+      <article class="dl">
+        <div class="dl-view" style="background:#0e0c0a"><img class="iso" src="img/logo/descargas/visualuv-isotipo-fondo-oscuro.svg" alt=""></div>
+        <div class="dl-info"><h3>Isotipo</h3><p>Suelto, sobre fondos oscuros</p><div class="dl-links"><a href="img/logo/descargas/visualuv-isotipo-fondo-oscuro.svg" download="visualuv-isotipo-fondo-oscuro.svg" aria-label="Descargar Isotipo en SVG">SVG</a><a href="img/logo/descargas/visualuv-isotipo-fondo-oscuro.pdf" download="visualuv-isotipo-fondo-oscuro.pdf" aria-label="Descargar Isotipo en PDF">PDF</a><a href="img/logo/descargas/visualuv-isotipo-fondo-oscuro.png" download="visualuv-isotipo-fondo-oscuro.png" aria-label="Descargar Isotipo en PNG">PNG</a><a href="img/logo/descargas/visualuv-isotipo-fondo-oscuro.jpg" download="visualuv-isotipo-fondo-oscuro.jpg" aria-label="Descargar Isotipo en JPG">JPG</a></div></div>
+      </article>
+      <article class="dl">
+        <div class="dl-view" style="background:#ece4d8"><img class="iso" src="img/logo/descargas/visualuv-isotipo-fondo-claro.svg" alt=""></div>
+        <div class="dl-info"><h3>Isotipo para fondo claro</h3><p>Suelto, sobre fondos claros</p><div class="dl-links"><a href="img/logo/descargas/visualuv-isotipo-fondo-claro.svg" download="visualuv-isotipo-fondo-claro.svg" aria-label="Descargar Isotipo para fondo claro en SVG">SVG</a><a href="img/logo/descargas/visualuv-isotipo-fondo-claro.pdf" download="visualuv-isotipo-fondo-claro.pdf" aria-label="Descargar Isotipo para fondo claro en PDF">PDF</a><a href="img/logo/descargas/visualuv-isotipo-fondo-claro.png" download="visualuv-isotipo-fondo-claro.png" aria-label="Descargar Isotipo para fondo claro en PNG">PNG</a><a href="img/logo/descargas/visualuv-isotipo-fondo-claro.jpg" download="visualuv-isotipo-fondo-claro.jpg" aria-label="Descargar Isotipo para fondo claro en JPG">JPG</a></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-row">
+      <div class="foot-mark"><img src="img/logo/logo-visualuv.svg" alt="VISUALUV" width="8833" height="681"></div>
+      <div class="foot-meta">
+        Lucía Rocca · El Bolsón, Patagonia<br>
+        <a href="https://instagram.com/visualuv_" target="_blank" rel="noopener">@visualuv_</a><br>
+        Manual de identidad · <span id="anioFoot"></span>
+      </div>
+    </div>
+    <p class="credit">Manual por <a href="https://teocicciari.com.ar" target="_blank" rel="noopener">Teo Cicciari</a></p>
+  </div>
+</footer>
+
+<script>
+  var y = new Date().getFullYear();
+  document.getElementById('anio').textContent = y;
+  document.getElementById('anioFoot').textContent = y;
+</script>
+
+</body>
+</html>
